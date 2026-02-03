@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rimi’s Special Video 💖</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto;}
+    body{
+      height:100vh;
+      background:#000;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .wrap{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#000;
+    }
+
+    video{
+      width:100%;
+      height:100%;
+      object-fit:cover; /* full screen look */
+      background:#000;
+    }
+
+    /* top overlay text */
+    .topText{
+      position:absolute;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      padding:10px 16px;
+      border-radius:999px;
+      color:rgba(255,255,255,0.95);
+      font-weight:800;
+      background:rgba(0,0,0,0.35);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      text-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      z-index:5;
+      animation: pop 900ms ease both;
+      font-size:14px;
+      white-space:nowrap;
+    }
+
+    @keyframes pop{
+      0%{transform:translateX(-50%) translateY(-10px);opacity:0}
+      100%{transform:translateX(-50%) translateY(0);opacity:1}
+    }
+
+    /* bottom play button (for mobile autoplay block issue) */
+    .tapBtn{
+      position:absolute;
+      bottom:22px;
+      left:50%;
+      transform:translateX(-50%);
+      z-index:6;
+      padding:12px 18px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.18);
+      background:rgba(255,255,255,0.12);
+      color:rgba(255,255,255,0.95);
+      font-weight:800;
+      cursor:pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+    }
+    .tapBtn:active{transform:translateX(-50%) scale(0.98);}
+
+    /* small note */
+    .note{
+      position:absolute;
+      bottom:72px;
+      left:50%;
+      transform:translateX(-50%);
+      color:rgba(255,255,255,0.65);
+      font-size:12px;
+      z-index:6;
+      text-align:center;
+      padding:0 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="topText">🎂 Happy Birthday Rimi ❤️</div>
+
+    <video id="vid" autoplay muted playsinline loop>
+      <source src="video.mp4" type="video/mp4" />
+      Your browser does not support video.
+    </video>
+
+    <div class="note">If video sound doesn’t start, tap Play ✅</div>
+    <button class="tapBtn" id="playBtn">▶ Tap to Play with Sound</button>
+  </div>
+
+  <script>
+    const vid = document.getElementById("vid");
+    const playBtn = document.getElementById("playBtn");
+
+    // Try autoplay
+    window.addEventListener("load", async () => {
+      try {
+        await vid.play();
+      } catch (e) {}
+    });
+
+    // Enable sound after tap (mobile needs user click)
+    playBtn.addEventListener("click", async () => {
+      vid.muted = false;
+      try{
+        await vid.play();
+        playBtn.style.display = "none";
+        document.querySelector(".note").style.display = "none";
+      }catch(e){
+        alert("Please tap again ✅");
+      }
+    });
+  </script>
+
+</body>
+</html>
